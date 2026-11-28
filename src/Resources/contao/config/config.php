@@ -23,6 +23,7 @@ function getImage($page_id, $page_pid, $pages, $size_id, $without_text, $teaser_
                 $arrResults = $db->executeQuery("SELECT `id`, `pid`, `title`, `pageTitle`, `description`, `teaser_headline`, `teaser_text`,".$ifPageImage." `target`, `cssClass` FROM `tl_page` WHERE pid =". $page_pid ." AND `type`!='folder' AND `type`!='error_404' AND `hide`!='1' AND `published`='1' AND `id`!='".$page_id."' ORDER BY `sorting`;")->fetchAll();    
             }            
         }
+        $style = '';
         $length = count($arrResults);
         for ($i = 0; $i < $length; $i++) {
             if ( $arrResults[$i]['teaser_headline'] ) {
