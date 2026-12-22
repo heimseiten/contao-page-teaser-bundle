@@ -9,7 +9,7 @@
     global $objPage;
     if ($GLOBALS['objPage']->layoutId) {
         $db = \Contao\System::getContainer()->get('database_connection');
-        $arrResults = $db->executeQuery("SELECT id, teaser_image_size_id, teaser_without_text FROM `tl_layout` WHERE id =". $GLOBALS['objPage']->layoutId ." ;")->fetchAll(); 
+        $arrResults = $db->fetchAllAssociative("SELECT id, teaser_image_size_id, teaser_without_text FROM `tl_layout` WHERE id =". $GLOBALS['objPage']->layoutId ." ;"); 
         if (count($arrResults) >= 1) {
             $teaser_image_size_id = StringUtil::deserialize($arrResults[0]['teaser_image_size_id'])[2];
             $without_text = $arrResults[0]['teaser_without_text'];

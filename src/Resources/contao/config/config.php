@@ -5,23 +5,23 @@ use Contao\StringUtil;
  * Sucht das erste verfügbare Bild in den Artikeln einer Seite
  */
 function findArticleImage($db, $pageId, $size_id) {
-    $articles = $db->executeQuery(
+    $articles = $db->fetchAllAssociative(
         "SELECT id FROM `tl_article` WHERE pid=" . $pageId . " ORDER BY `sorting` LIMIT 4"
-    )->fetchAll();
+    );
 
     foreach ($articles as $article) {
         if (empty($article['id'])) {
             continue;
         }
 
-        $content = $db->executeQuery(
+        $content = $db->fetchAssociative(
             "SELECT singleSRC FROM `tl_content`
              WHERE pid=" . $article['id'] . "
              AND `invisible`!='1'
              AND `singleSRC`!=''
              AND ((`addImage`='1') OR (`type`='image'))
              ORDER BY `sorting` LIMIT 1"
-        )->fetch();
+        );
 
         if (!empty($content['singleSRC'])) {
             renderPageImage($content['singleSRC'], $size_id);
@@ -42,7 +42,7 @@ function getImage($page_id, $page_pid, $pages, $size_id, $without_text, $teaser_
     // Hole Seiten basierend auf Parametern
     if ($pages) {
         if ($teaser_only_sub_pages) {
-            $arrResults = $db->executeQuery(
+            $arrResults = $db->fetchAllAssociative(
                 "SELECT `id`, `pid`, `title`, `pageTitle`, `description`, `teaser_headline`, `teaser_text`, " . $pageImageField . " `target`, `cssClass`
                  FROM `tl_page`
                  WHERE pid IN (" . implode(',', $pages) . ")
@@ -52,9 +52,9 @@ function getImage($page_id, $page_pid, $pages, $size_id, $without_text, $teaser_
                  AND `published`='1'
                  AND `id`!='" . $page_id . "'
                  ORDER BY FIELD(pid, " . implode(',', $pages) . ")"
-            )->fetchAll();
+            );
         } else {
-            $arrResults = $db->executeQuery(
+            $arrResults = $db->fetchAllAssociative(
                 "SELECT `id`, `title`, `pageTitle`, `description`, `teaser_headline`, `teaser_text`, " . $pageImageField . " `target`, `cssClass`
                  FROM `tl_page`
                  WHERE id IN (" . implode(',', $pages) . ")
@@ -63,10 +63,10 @@ function getImage($page_id, $page_pid, $pages, $size_id, $without_text, $teaser_
                  AND `published`='1'
                  AND `id`!='" . $page_id . "'
                  ORDER BY FIELD(id, " . implode(',', $pages) . ")"
-            )->fetchAll();
+            );
         }
     } else {
-        $arrResults = $db->executeQuery(
+        $arrResults = $db->fetchAllAssociative(
             "SELECT `id`, `title`, `pageTitle`, `description`, `teaser_headline`, `teaser_text`, " . $pageImageField . " `target`, `cssClass`
              FROM `tl_page`
              WHERE pid=" . $page_id . "
@@ -75,10 +75,10 @@ function getImage($page_id, $page_pid, $pages, $size_id, $without_text, $teaser_
              AND `hide`!='1'
              AND `published`='1'
              ORDER BY `sorting`"
-        )->fetchAll();
+        );
 
         if (empty($arrResults)) {
-            $arrResults = $db->executeQuery(
+            $arrResults = $db->fetchAllAssociative(
                 "SELECT `id`, `pid`, `title`, `pageTitle`, `description`, `teaser_headline`, `teaser_text`, " . $pageImageField . " `target`, `cssClass`
                  FROM `tl_page`
                  WHERE pid=" . $page_pid . "
@@ -88,7 +88,7 @@ function getImage($page_id, $page_pid, $pages, $size_id, $without_text, $teaser_
                  AND `published`='1'
                  AND `id`!='" . $page_id . "'
                  ORDER BY `sorting`"
-            )->fetchAll();
+            );
         }
     }
 
