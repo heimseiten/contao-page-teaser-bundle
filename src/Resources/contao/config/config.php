@@ -24,7 +24,7 @@ function findArticleImage($db, $pageId, $size_id) {
         );
 
         if (!empty($content['singleSRC'])) {
-            renderPageImage($content['singleSRC'], $size_id);
+            renderPageImage(serialize([$content['singleSRC']]), $size_id);
             return true;
         }
     }
