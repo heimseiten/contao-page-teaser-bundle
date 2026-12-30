@@ -10,3 +10,6 @@ services:
         arguments:
             $studio: '@contao.image.studio'
             $urlGenerator: '@contao.routing.content_url_generator'
+            $filesStorage: '@contao.filesystem.virtual.files'
+            $compositor: '@contao.fragment.compositor'
+            $validExtensions: '%contao.image.valid_extensions%'
