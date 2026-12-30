@@ -254,7 +254,12 @@ class TeaserElementController extends AbstractContentElementController
             }
         }
 
-        // 3. First visible image in the visible articles of the page
+        // 3. First visible image in the visible articles of the page. A protected page
+        //    (also through a parent page) keeps its content images to its members.
+        if (!Controller::isVisibleElement($page->loadDetails())) {
+            return null;
+        }
+
         $time = Date::floorToMinute();
         $pageId = (int) $page->id;
 
